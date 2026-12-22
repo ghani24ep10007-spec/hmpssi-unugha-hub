@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMPS SI UNUGHA Cilacap - Portal Data & Tata Kelola Pengurus</title>
+  <meta name="description" content="Sistem Informasi Data Pengurus, LPJ, Kas Transparan, E-Persuratan, Proker, dan CRM Relasi HMPS Sistem Informasi FMIKOM UNUGHA Cilacap." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <header class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-slate-900 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full text-amber-300">
+          <span>FMIKOM UNUGHA Cilacap</span>
+          <span>|</span>
+          <span>SK B/454/Ybk.041.10/KM.04.01/2025</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold mt-2 tracking-tight">Portal Data HMPS Sistem Informasi</h1>
+        <p class="text-emerald-100 text-sm mt-1">Dashboard Tata Kelola Pengurus, Audit LPJ 2025/2026, Keuangan Transparan, E-Persuratan & CRM Relasi</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="https://si.unugha.ac.id/" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow">Website Prodi si.unugha.ac.id</a>
+        <a href="https://github.com/ghani24ep10007-spec/hmpssi-unugha-hub" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-xs border border-white/20">GitHub Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <!-- KPI Ringkas -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Pengurus Aktif</div>
+        <div class="text-2xl font-extrabold text-emerald-800 mt-1">13 Orang</div>
+        <div class="text-xs text-slate-500 mt-0.5">BPH + 4 Divisi Resmi SK</div>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Total Sisa Dana</div>
+        <div class="text-2xl font-extrabold text-emerald-700 mt-1">Rp 3.406.800</div>
+        <div class="text-xs text-slate-500 mt-0.5">Kas + Event + PDH + Sisa 2024</div>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Arsip Persuratan</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">81 Surat</div>
+        <div class="text-xs text-slate-500 mt-0.5">62 Surat Keluar | 19 Masuk</div>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Capaian Proker</div>
+        <div class="text-2xl font-extrabold text-amber-600 mt-1">100%</div>
+        <div class="text-xs text-slate-500 mt-0.5">16 Kegiatan & 52 Poster</div>
+      </div>
+    </section>
+
+    <!-- Navigasi Modul -->
+    <nav class="flex flex-wrap gap-2">
+      <button data-tab-btn="dashboard" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-700 text-white shadow">1. Ringkasan & Audit</button>
+      <button data-tab-btn="pengurus" class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">2. Pengurus & Kas WA</button>
+      <button data-tab-btn="surat" class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">3. E-Persuratan</button>
+      <button data-tab-btn="proker" class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">4. Proker & Presensi</button>
+      <button data-tab-btn="crm" class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">5. CRM, Medsos & Aspirasi</button>
+    </nav>
+
+    <!-- TAB 1: DASHBOARD & AUDIT -->
+    <section data-tab-panel="dashboard" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-bold text-slate-900">Grafik Transparansi Keuangan HMPS SI</h2>
+          <button id="btn-export-keuangan" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Export CSV</button>
+        </div>
+        <canvas id="chartKeuangan" height="120"></canvas>
+        <div class="overflow-x-auto mt-5">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="py-2 px-3">Pos Anggaran</th>
+                <th class="py-2 px-3 text-right">Pemasukan</th>
+                <th class="py-2 px-3 text-right">Pengeluaran</th>
+                <th class="py-2 px-3 text-right">Sisa Saldo</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-keuangan"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <h2 class="font-bold text-slate-900">Catatan Audit Kritis LPJ</h2>
+        <div id="audit-notes-list" class="space-y-3"></div>
+        <div class="p-3 rounded-lg bg-emerald-900 text-emerald-50 text-xs space-y-1">
+          <div class="font-bold text-amber-300">Identitas Resmi Prodi SI UNUGHA</div>
+          <div>Pelindung: Mochamad T.A. Aziz Zein, S.Si., M.Kom.</div>
+          <div>Pembina: Abdul Haq, M.Cs. (Kaprodi SI)</div>
+          <div>Email: hmpssisteminformasi@unugha.id</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PENGURUS & KAS -->
+    <section data-tab-panel="pengurus" class="hidden bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-bold text-slate-900">Struktur Pengurus & Matriks Kas Bulanan (Rp 10.000/bln)</h2>
+          <p class="text-xs text-slate-500">Klik tombol Tagih WA untuk mengirim pengingat kas otomatis ke pengurus.</p>
+        </div>
+        <select id="filter-divisi" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">
+          <option value="ALL">Semua Divisi (13)</option>
+          <option value="BPH">BPH (5)</option>
+          <option value="Internal">Divisi Internal (2)</option>
+          <option value="Eksternal">Divisi Eksternal (2)</option>
+          <option value="MEDIFO">Divisi MEDIFO (2)</option>
+          <option value="Science">Divisi Science (2)</option>
+        </select>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-slate-100 text-slate-700">
+            <tr>
+              <th class="py-2.5 px-3">Nama Pengurus</th>
+              <th class="py-2.5 px-3">NIM (SK Resmi)</th>
+              <th class="py-2.5 px-3">Divisi</th>
+              <th class="py-2.5 px-3">Jabatan</th>
+              <th class="py-2.5 px-3 text-right">Total Kas (11 Bln)</th>
+              <th class="py-2.5 px-3 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-pengurus"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: E-PERSURATAN -->
+    <section data-tab-panel="surat" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-slate-900 mb-3">Generator Nomor Surat SOP</h2>
+        <form id="form-generator-surat" class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold mb-1">No. Urut</label>
+              <input id="surat-urut" type="number" value="63" class="w-full px-3 py-2 border rounded-lg" required />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Kode Panitia/Keg</label>
+              <input id="surat-kode" type="text" value="PAN.RAKOR" class="w-full px-3 py-2 border rounded-lg" required />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold mb-1">Bulan Romawi</label>
+              <input id="surat-bulan" type="text" value="XII" class="w-full px-3 py-2 border rounded-lg" required />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Tahun</label>
+              <input id="surat-tahun" type="text" value="2026" class="w-full px-3 py-2 border rounded-lg" required />
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Tujuan Surat</label>
+            <input id="surat-pihak" type="text" placeholder="Contoh: Kaprodi Sistem Informasi" class="w-full px-3 py-2 border rounded-lg" required />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Perihal</label>
+            <input id="surat-hal" type="text" placeholder="Contoh: Undangan Rapat Kerja" class="w-full px-3 py-2 border rounded-lg" required />
+          </div>
+          <button type="submit" class="w-full py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold">Buat & Simpan ke Arsip</button>
+        </form>
+        <div class="mt-4 p-3 rounded-lg bg-slate-900 text-amber-300 font-mono text-xs break-all">
+          <div class="text-slate-400 text-[10px] uppercase">Hasil Nomor Surat:</div>
+          <div id="hasil-nomor-surat" class="mt-1">063/PAN.RAKOR/HMPS.SI/XII/2026</div>
+        </div>
+      </div>
+      <div class="lg:col-span-2 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="font-bold text-slate-900">Arsip Surat Masuk & Keluar</h2>
+          <input id="search-surat" type="text" placeholder="Cari nomor, pihak, atau perihal..." class="px-3 py-2 border rounded-lg text-xs w-full sm:w-64" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="py-2 px-3">Jenis</th>
+                <th class="py-2 px-3">Nomor Surat</th>
+                <th class="py-2 px-3">Pihak / Pengirim</th>
+                <th class="py-2 px-3">Perihal</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-surat"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PROKER & PRESENSI -->
+    <section data-tab-panel="proker" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-slate-900 mb-3">Realisasi Program Kerja Wajib & Tambahan</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="py-2 px-3">Divisi</th>
+                <th class="py-2 px-3">Nama Program Kerja</th>
+                <th class="py-2 px-3">Tanggal</th>
+                <th class="py-2 px-3">Lokasi</th>
+                <th class="py-2 px-3 text-center">Peserta</th>
+                <th class="py-2 px-3 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-proker"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <h2 class="font-bold text-slate-900">Presensi Rapat & Kalkulator Denda</h2>
+        <p class="text-xs text-slate-500">Menjawab rekomendasi Divisi Internal: denda keterlambatan Rp 5.000, alpa tanpa keterangan Rp 10.000.</p>
+        <form id="form-presensi" class="space-y-2 text-xs">
+          <input id="presensi-nama" type="text" placeholder="Nama Pengurus" class="w-full px-3 py-2 border rounded-lg" required />
+          <select id="presensi-status" class="w-full px-3 py-2 border rounded-lg">
+            <option value="Hadir Tepat Waktu">Hadir Tepat Waktu (Rp 0)</option>
+            <option value="Izin dengan Bukti">Izin dengan Bukti (Rp 0)</option>
+            <option value="Terlambat > 15 Menit">Terlambat &gt; 15 Menit (Denda Rp 5.000)</option>
+            <option value="Alpa Tanpa Keterangan">Alpa Tanpa Keterangan (Denda Rp 10.000)</option>
+          </select>
+          <button type="submit" class="w-full py-2 rounded-lg bg-emerald-700 text-white font-bold">Catat Presensi</button>
+        </form>
+        <div id="list-presensi" class="space-y-2 max-h-60 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CRM, MEDSOS & ASPIRASI -->
+    <section data-tab-panel="crm" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="space-y-4">
+        <h2 class="font-bold text-slate-900">CRM Relasi Eksternal & Mitra</h2>
+        <div id="crm-list" class="space-y-3"></div>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <h2 class="font-bold text-slate-900">Performa Media Sosial (MEDIFO)</h2>
+        <div id="medsos-list" class="space-y-3"></div>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <h2 class="font-bold text-slate-900">Kotak Aspirasi Anonim Rapat</h2>
+        <p class="text-xs text-slate-500">Solusi evaluasi Bab III agar pengurus bebas menyampaikan kritik dan saran tanpa rasa sungkan.</p>
+        <form id="form-aspirasi" class="space-y-2 text-xs">
+          <select id="aspirasi-target" class="w-full px-3 py-2 border rounded-lg">
+            <option value="BPH & Rapat Koordinasi">BPH & Rapat Koordinasi</option>
+            <option value="Divisi Internal">Divisi Internal</option>
+            <option value="Divisi Eksternal">Divisi Eksternal</option>
+            <option value="Divisi MEDIFO">Divisi MEDIFO</option>
+            <option value="Divisi Science">Divisi Science</option>
+          </select>
+          <textarea id="aspirasi-pesan" rows="3" placeholder="Tulis masukan membangun Anda secara anonim..." class="w-full px-3 py-2 border rounded-lg" required></textarea>
+          <button type="submit" class="w-full py-2 rounded-lg bg-slate-900 text-white font-bold">Kirim Aspirasi Anonim</button>
+        </form>
+        <div id="list-aspirasi" class="space-y-2 max-h-56 overflow-y-auto"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 py-6 text-center text-xs text-slate-500 border-t border-slate-200 mt-8">
+    HMPS Sistem Informasi UNUGHA Cilacap | Referensi: <a href="https://si.unugha.ac.id/" class="text-emerald-700 font-semibold hover:underline" target="_blank" rel="noopener">si.unugha.ac.id</a> | Dikembangkan oleh Divisi Science (24EP10007)
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

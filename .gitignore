@@ -1,0 +1,9 @@
+.env
+.env.*
+.vercel
+.wrangler
+node_modules/
+*.lnk
+*.log
+.DS_Store
+Thumbs.db

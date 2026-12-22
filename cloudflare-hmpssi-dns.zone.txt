@@ -1,4 +1,4 @@
 ;; Cloudflare DNS Import (No-API BIND Format) untuk HMPS SI UNUGHA Hub
 ;; Cara impor: Cloudflare Dashboard -> syifanur.my.id -> DNS -> Records -> Import
-;; Pastikan Proxy status = DNS Only (Proxied: FALSE) untuk target Vercel
-hmpssi.syifanur.my.id. 1 IN CNAME cname.vercel-dns.com.
+;; Target langsung ke Cloudflare Pages (Proxied: FALSE / DNS Only)
+hmpssi.syifanur.my.id. 1 IN CNAME hmpssi-unugha-hub.pages.dev.

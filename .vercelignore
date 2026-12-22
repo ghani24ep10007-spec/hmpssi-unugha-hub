@@ -1,0 +1,5 @@
+laravel-app
+laravel-app/**
+.vscode
+docs/LAPORAN-*.txt
+*.ps1

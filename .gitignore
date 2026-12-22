@@ -3,8 +3,13 @@
 .vercel
 .wrangler
 node_modules/
-*.lnk
+laravel-app/vendor/
+laravel-app/.env
+laravel-app/node_modules/
+laravel-app/database/*.sqlite
+laravel-app/storage/logs/*.log
+*.ps1
 *.log
-.DS_Store
-Thumbs.db
+*.bak*
+.vercel
 .env*
